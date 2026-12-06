@@ -2,15 +2,14 @@
 <html lang="es">
 <head>
 <!--
-  Edita solo estos tres datos antes de subir la página:
-  1. TU NOMBRE (aparece en el título, el encabezado y el pie)
-  2. tu@correo.com (aparece en el pie)
-  3. Las rutas de las políticas, si usas otras carpetas
+  Para agregar otra app, copia un bloque <article class="app"> y cambia
+  el nombre, la descripción, el enlace de Google Play y las rutas de las políticas.
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TU NOMBRE · Aplicaciones</title>
-<meta name="description" content="Aplicaciones desarrolladas por TU NOMBRE, con sus políticas de privacidad y de uso.">
+<title>Jaimesequer · Aplicaciones</title>
+<meta name="description" content="Aplicaciones de Jaimesequer, desarrollador en Medellín, Colombia, con sus políticas de privacidad y de uso.">
+<link rel="canonical" href="https://www.jaimesequer.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📺%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,6 +69,7 @@
     font-weight: 600;
     font-size: 1.35rem;
   }
+  .app + .app { margin-top: 1rem; }
   .app {
     padding: 1.5rem;
     background: var(--superficie);
@@ -102,6 +102,12 @@
     text-decoration: none;
     transition: border-color .15s, color .15s;
   }
+  .enlaces a.play {
+    background: var(--acento);
+    border-color: var(--acento);
+    color: #ffffff;
+  }
+  .enlaces a.play:hover { color: #ffffff; filter: brightness(1.1); }
   .enlaces a:hover { border-color: var(--acento); color: var(--acento); }
   a:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
   footer {
@@ -117,8 +123,8 @@
 </head>
 <body>
 <main>
-  <h1>TU NOMBRE</h1>
-  <p class="intro">Desarrollo aplicaciones móviles. Aquí encuentras la información legal de cada una.</p>
+  <h1>Jaimesequer</h1>
+  <p class="intro">Desarrollador de aplicaciones móviles en Medellín, Colombia. Aquí encuentras mis apps y la información legal de cada una.</p>
 
   <section aria-labelledby="titulo-apps">
     <h2 id="titulo-apps">Aplicaciones</h2>
@@ -127,15 +133,26 @@
       <h3>TV Progress</h3>
       <p>Lleva el control de las series y películas que ves: marca episodios, guarda tu historial y revisa tus estadísticas.</p>
       <ul class="enlaces">
+        <li><a class="play" href="https://play.google.com/store/apps/details?id=com.jaimesequer.tvprogress" target="_blank" rel="noopener">Ver en Google Play</a></li>
         <li><a href="tv-progress/privacidad/">Política de privacidad</a></li>
         <li><a href="tv-progress/uso/">Política de uso</a></li>
+      </ul>
+    </article>
+
+    <article class="app">
+      <h3>Academia Smart - Estudiantes</h3>
+      <p>Aplicación para los estudiantes de Academia Smart.</p>
+      <ul class="enlaces">
+        <li><a class="play" href="https://play.google.com/store/apps/details?id=com.jaimesequer.smartacademy" target="_blank" rel="noopener">Ver en Google Play</a></li>
+        <li><a href="academia-smart/privacidad/">Política de privacidad</a></li>
+        <li><a href="academia-smart/uso/">Política de uso</a></li>
       </ul>
     </article>
   </section>
 
   <footer>
-    <p>¿Dudas sobre tus datos o sobre la app? Escríbeme a <a href="mailto:tu@correo.com">tu@correo.com</a>.</p>
-    <p>© <span id="anio">2026</span> TU NOMBRE</p>
+    <p>¿Dudas sobre tus datos o sobre la app? Escríbeme a <a href="mailto:jaimesequer@zohomail.com">jaimesequer@zohomail.com</a>.</p>
+    <p>© <span id="anio">2026</span> Jaimesequer · Medellín, Colombia</p>
   </footer>
 </main>
 <script>
