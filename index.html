@@ -22,6 +22,8 @@
     --texto: #ececf1;
     --texto-suave: #a0a0ab;
     --acento: #5b9bff;
+    --vidrio: rgba(27, 27, 31, 0.72);
+    --velo: rgba(18, 18, 20, 0.62);
     color-scheme: dark;
   }
   @media (prefers-color-scheme: light) {
@@ -32,6 +34,8 @@
       --texto: #17171b;
       --texto-suave: #5d5d68;
       --acento: #1d5fd1;
+      --vidrio: rgba(255, 255, 255, 0.78);
+      --velo: rgba(246, 246, 248, 0.8);
       color-scheme: light;
     }
   }
@@ -46,6 +50,8 @@
     line-height: 1.6;
   }
   main {
+    position: relative;
+    z-index: 1;
     max-width: 40rem;
     margin: 0 auto;
     padding: clamp(3rem, 12vh, 7rem) 1.5rem 3rem;
@@ -72,7 +78,9 @@
   .app + .app { margin-top: 1rem; }
   .app {
     padding: 1.5rem;
-    background: var(--superficie);
+    background: var(--vidrio);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     border: 1px solid var(--borde);
     border-radius: 14px;
   }
@@ -119,9 +127,86 @@
   }
   footer a { color: var(--acento); }
   footer p { margin: 0 0 0.25rem; }
+
+  /* Fondo animado: muro de pósters que sube y baja, con luces que flotan encima */
+  .fondo {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--fondo);
+  }
+  .muro {
+    position: absolute;
+    inset: -20% -10%;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    transform: rotate(-9deg);
+    opacity: 0.55;
+  }
+  .col {
+    flex: 0 0 clamp(90px, 15vw, 170px);
+    animation: subir var(--dur, 80s) linear infinite;
+    will-change: transform;
+  }
+  .col:nth-child(even) { animation-direction: reverse; }
+  @keyframes subir {
+    from { transform: translateY(0); }
+    to { transform: translateY(-50%); }
+  }
+  .poster {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .poster::after {
+    content: "";
+    position: absolute;
+    left: 12%;
+    right: 30%;
+    bottom: 9%;
+    height: 6%;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .orbe {
+    position: absolute;
+    width: 46vmax;
+    height: 46vmax;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    animation: flotar 22s ease-in-out infinite alternate;
+  }
+  .orbe.a { top: -15vmax; left: -10vmax; background: #3b7bff; }
+  .orbe.b { bottom: -18vmax; right: -12vmax; background: #a24bff; animation-duration: 28s; }
+  @keyframes flotar {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(8vmax, 6vmax) scale(1.15); }
+  }
+  .fondo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 30%, transparent 0%, var(--velo) 80%),
+      var(--velo);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .col, .orbe { animation: none; }
+  }
 </style>
 </head>
 <body>
+<div class="fondo" aria-hidden="true">
+  <div class="orbe a"></div>
+  <div class="orbe b"></div>
+  <div class="muro" id="muro"></div>
+</div>
 <main>
   <h1>Jaimesequer</h1>
   <p class="intro">Desarrollador de aplicaciones móviles en Medellín, Colombia. Aquí encuentras mis apps y la información legal de cada una.</p>
@@ -157,6 +242,30 @@
 </main>
 <script>
   document.getElementById('anio').textContent = new Date().getFullYear();
+
+  (function () {
+    var muro = document.getElementById('muro');
+    var columnas = 10;
+    var porColumna = 8;
+    var tonos = [215, 255, 280, 305, 190, 330];
+    for (var c = 0; c < columnas; c++) {
+      var col = document.createElement('div');
+      col.className = 'col';
+      col.style.setProperty('--dur', (70 + Math.random() * 50).toFixed(0) + 's');
+      var posters = [];
+      for (var p = 0; p < porColumna; p++) {
+        var h = tonos[Math.floor(Math.random() * tonos.length)];
+        var d = document.createElement('div');
+        d.className = 'poster';
+        d.style.background = 'linear-gradient(160deg, hsl(' + h + ' 65% ' + (38 + Math.random() * 14).toFixed(0) +
+          '%), hsl(' + (h + 35) + ' 60% 20%))';
+        posters.push(d);
+      }
+      posters.concat(posters.map(function (x) { return x.cloneNode(true); }))
+        .forEach(function (x) { col.appendChild(x); });
+      muro.appendChild(col);
+    }
+  })();
 </script>
 </body>
 </html>
