@@ -1,69 +1,96 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="/recursos/tema.min.js"></script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eliminación de datos · TV Progress</title>
-<meta name="description" content="Cómo eliminar tu cuenta y tus datos de TV Progress.">
+<title>Eliminación de datos — TV Progress</title>
+<meta name="description" content="Cómo eliminar tu cuenta y tus datos de la app TV Progress, desarrollada por Jaimesequer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📺%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/recursos/fondo-estilo.min.css">
 <link rel="stylesheet" href="/academia-smart/recursos/politica.min.css">
 </head>
 <body>
 <div class="fondo" aria-hidden="true">
-  <div id="muro" class="muro"></div>
-  <div class="orbe o1"></div>
-  <div class="orbe o2"></div>
+  <div class="muro" id="muro"></div>
+  <div class="orbe a"></div>
+  <div class="orbe b"></div>
 </div>
-<button id="btn-tema" class="btn-tema" type="button" aria-label="Cambiar entre modo claro y oscuro">
-  <svg class="ico-sol" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-  <svg class="ico-luna" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+<button type="button" class="btn-tema" id="btn-tema" aria-label="Cambiar a modo claro">
+  <svg class="ico-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  <svg class="ico-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
 </button>
-
-<header class="encabezado">
-  <div class="sello" aria-hidden="true">TV</div>
-  <h1>Eliminación de datos</h1>
-  <p class="sub">TV Progress</p>
-  <p class="fecha">Última actualización: 6 de diciembre de 2026</p>
+<a class="skip-link" href="#contenido">Ir al contenido</a>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="seal" aria-hidden="true"><span>TV</span></div>
+    <div>
+      <p class="eyebrow">Tus datos · App móvil</p>
+      <h1>Eliminación de datos<br>TV Progress</h1>
+      <p class="meta-line">Última actualización: 6 de diciembre de 2026 · Jaimesequer</p>
+    </div>
+  </div>
 </header>
-
-<main class="contenido">
-
-  <nav class="toc" aria-label="Contenido">
-    <h2>Contenido</h2>
+<main id="contenido">
+  <p class="lede">
+    Tú decides sobre tus datos. En <strong>TV Progress</strong> puedes eliminar tu cuenta y la
+    información asociada cuando quieras, directamente desde la app. Aquí te explico cómo, qué se
+    borra y qué hacer si ya no puedes entrar.
+  </p>
+  <nav class="toc" aria-label="Tabla de contenidos">
+    <p>En esta página</p>
     <ol>
-      <li><a href="#s1">Resumen</a></li>
-      <li><a href="#s2">Eliminar tu cuenta desde la app</a></li>
-      <li><a href="#s3">Si no puedes entrar a la app</a></li>
-      <li><a href="#s4">Qué datos se eliminan</a></li>
-      <li><a href="#s5">Qué datos pueden conservarse</a></li>
-      <li><a href="#s6">Eliminar solo algunos datos</a></li>
-      <li><a href="#s7">Contacto</a></li>
+      <li><a href="#resumen">1. Resumen</a></li>
+      <li><a href="#desde-la-app">2. Eliminar tu cuenta desde la app</a></li>
+      <li><a href="#sin-acceso">3. Si no puedes entrar a la app</a></li>
+      <li><a href="#que-se-elimina">4. Qué datos se eliminan</a></li>
+      <li><a href="#que-se-conserva">5. Qué datos pueden conservarse</a></li>
+      <li><a href="#parcial">6. Eliminar solo algunos datos</a></li>
+      <li><a href="#contacto">7. Contacto</a></li>
     </ol>
   </nav>
 
-  <section id="s1">
-    <h2>1. Resumen</h2>
-    <p>Tú decides sobre tus datos. En TV Progress puedes eliminar tu cuenta y toda la información asociada en cualquier momento, directamente desde la app y sin necesidad de escribirme. Esta página explica cómo hacerlo, qué se borra y qué hacer si ya no puedes entrar.</p>
-    <div class="aviso">
-      <p><strong>Importante:</strong> eliminar la cuenta es <strong>permanente</strong>. No se puede deshacer ni recuperar tu lista, tu progreso ni tu historial después.</p>
+  <section class="clause" id="resumen">
+    <div class="clause-head">
+      <span class="clause-num">01</span>
+      <h2>Resumen</h2>
+    </div>
+    <p>
+      Puedes borrar tu cuenta y tus datos desde la app, sin tener que escribirme. Si ya no puedes
+      entrar, también puedes pedirlo por correo.
+    </p>
+    <div class="callout">
+      Eliminar la cuenta es <strong>permanente</strong>: no se puede deshacer ni recuperar tu
+      lista, tu progreso ni tu historial después.
     </div>
   </section>
 
-  <section id="s2">
-    <h2>2. Eliminar tu cuenta desde la app</h2>
+  <section class="clause" id="desde-la-app">
+    <div class="clause-head">
+      <span class="clause-num">02</span>
+      <h2>Eliminar tu cuenta desde la app</h2>
+    </div>
     <ol>
       <li>Abre TV Progress e inicia sesión.</li>
       <li>Ve a <strong>Perfil &gt; Cuenta &gt; Eliminar cuenta</strong>.</li>
       <li>Lee el aviso y toca el botón rojo <strong>Eliminar cuenta</strong>.</li>
       <li>Para confirmar que eres tú, escribe tu <strong>correo</strong> y tu <strong>contraseña actual</strong>.</li>
-      <li>Al terminar, la app te llevará a la pantalla de inicio de sesión y tu cuenta ya no existirá.</li>
+      <li>Al terminar, la app te lleva a la pantalla de inicio de sesión y tu cuenta ya no existe.</li>
     </ol>
-    <p>Si prefieres, también puedes desinstalar la app, pero <strong>desinstalar no borra tu cuenta</strong> ni los datos guardados en la nube; para eso debes seguir los pasos de arriba.</p>
+    <p>
+      Desinstalar la app <strong>no borra tu cuenta</strong> ni los datos guardados en la nube:
+      para eso debes seguir los pasos de arriba.
+    </p>
   </section>
 
-  <section id="s3">
-    <h2>3. Si no puedes entrar a la app</h2>
+  <section class="clause" id="sin-acceso">
+    <div class="clause-head">
+      <span class="clause-num">03</span>
+      <h2>Si no puedes entrar a la app</h2>
+    </div>
     <p>Si olvidaste tu contraseña, perdiste el acceso o ya desinstalaste la app, puedes pedir la eliminación por correo:</p>
     <ol>
       <li>Escribe a <a href="mailto:jaimesequer@zohomail.com?subject=Eliminar%20mi%20cuenta%20de%20TV%20Progress">jaimesequer@zohomail.com</a> <strong>desde el mismo correo con el que te registraste</strong>.</li>
@@ -73,10 +100,12 @@
     <p>Responderé y procesaré tu solicitud en un plazo máximo de <strong>15 días hábiles</strong>.</p>
   </section>
 
-  <section id="s4">
-    <h2>4. Qué datos se eliminan</h2>
-    <p>Al eliminar tu cuenta se borra:</p>
-    <table>
+  <section class="clause" id="que-se-elimina">
+    <div class="clause-head">
+      <span class="clause-num">04</span>
+      <h2>Qué datos se eliminan</h2>
+    </div>
+    <table class="data-map">
       <thead>
         <tr><th>Dato</th><th>Qué pasa</th></tr>
       </thead>
@@ -92,44 +121,67 @@
     </table>
   </section>
 
-  <section id="s5">
-    <h2>5. Qué datos pueden conservarse</h2>
+  <section class="clause" id="que-se-conserva">
+    <div class="clause-head">
+      <span class="clause-num">05</span>
+      <h2>Qué datos pueden conservarse</h2>
+    </div>
     <ul>
-      <li><strong>Sugerencias enviadas:</strong> si me escribiste una sugerencia, puede permanecer en la hoja o formulario donde las recibo (Google Sheets/Forms). Si quieres que la borre, pídemelo por correo.</li>
-      <li><strong>Copias de seguridad y registros técnicos:</strong> los proveedores del servicio (por ejemplo Google/Firebase) pueden conservar copias temporales por un tiempo limitado antes de eliminarlas definitivamente.</li>
-      <li><strong>Obligaciones legales:</strong> si una ley me exige guardar algún dato, lo conservaré solo por el tiempo necesario.</li>
+      <li><strong>Sugerencias enviadas:</strong> pueden permanecer en la hoja o formulario donde las
+        recibo (Google Sheets/Forms). Si quieres que las borre, pídemelo por correo.</li>
+      <li><strong>Copias de seguridad y registros técnicos:</strong> los proveedores del servicio
+        (por ejemplo Google/Firebase) pueden conservar copias temporales por un tiempo limitado
+        antes de eliminarlas definitivamente.</li>
+      <li><strong>Obligaciones legales:</strong> si una ley me exige guardar algún dato, lo
+        conservaré solo por el tiempo necesario.</li>
     </ul>
-    <p>Los datos de series y películas (títulos, pósters, sinopsis) no son tuyos: vienen de TMDB y no se borran porque no te pertenecen ni te identifican.</p>
+    <p>
+      Los datos de series y películas (títulos, pósters, sinopsis) vienen de TMDB: no te
+      pertenecen ni te identifican, por eso no se borran.
+    </p>
   </section>
 
-  <section id="s6">
-    <h2>6. Eliminar solo algunos datos</h2>
+  <section class="clause" id="parcial">
+    <div class="clause-head">
+      <span class="clause-num">06</span>
+      <h2>Eliminar solo algunos datos</h2>
+    </div>
     <p>Si no quieres borrar toda la cuenta, puedes quitar información puntual:</p>
     <ul>
-      <li><strong>Marcas de visto:</strong> desde <em>Historial</em> puedes deshacer los episodios o películas que marcaste.</li>
+      <li><strong>Marcas de visto:</strong> desde el Historial puedes deshacer episodios o películas.</li>
       <li><strong>Títulos de tu lista:</strong> puedes quitarlos desde Mi Lista o desde la ficha del título.</li>
-      <li><strong>Foto y datos de perfil:</strong> los puedes cambiar o quitar desde <em>Cuenta &gt; Mis datos</em>.</li>
-      <li><strong>Comentarios:</strong> puedes revisarlos en <em>Cuenta &gt; Comentarios enviados</em>.</li>
+      <li><strong>Foto y datos de perfil:</strong> los puedes cambiar o quitar en Cuenta &gt; Mis datos.</li>
+      <li><strong>Comentarios:</strong> puedes revisarlos en Cuenta &gt; Comentarios enviados.</li>
     </ul>
-    <p>Para cualquier otro dato que quieras corregir o eliminar, escríbeme. También puedes ejercer tus derechos de acceso, actualización y supresión (Habeas Data) como se explica en la <a href="/tv-progress/privacidad/">política de privacidad</a>.</p>
+    <p>
+      Para cualquier otro dato que quieras corregir o eliminar, escríbeme. También puedes ejercer
+      tus derechos de acceso, actualización y supresión (Habeas Data) como se explica en la
+      <a href="../privacidad/">Política de Privacidad</a>.
+    </p>
   </section>
 
-  <section id="s7">
-    <h2>7. Contacto</h2>
-    <div class="contacto">
-      <h3>Contacto</h3>
-      <p><strong>Jaimesequer</strong><br>Medellín, Colombia</p>
-      <p><a href="mailto:jaimesequer@zohomail.com">jaimesequer@zohomail.com</a></p>
+  <section class="clause" id="contacto">
+    <div class="clause-head">
+      <span class="clause-num">07</span>
+      <h2>Contacto</h2>
     </div>
+    <div class="contact-card">
+      <p class="clause-num contact-kicker">¿Dudas sobre tus datos?</p>
+      <h2>Escríbenos</h2>
+      <p class="datos">
+        Desarrollador (app): Jaimesequer<br>
+        Correo: <a href="mailto:jaimesequer@zohomail.com">jaimesequer@zohomail.com</a><br>
+        País: Colombia
+      </p>
+    </div>
+    <p class="nota-final">
+      Ver también: <a href="../privacidad/">Política de Privacidad</a> · <a href="../uso/">Política de Uso</a>
+    </p>
   </section>
-
 </main>
-
-<footer class="pie">
-  <p>&copy; <span id="anio">2026</span> Jaimesequer · Medellín, Colombia</p>
-  <p><a href="/tv-progress/privacidad/">Política de privacidad</a> · <a href="/tv-progress/uso/">Política de uso</a> · <a href="/">Inicio</a></p>
+<footer>
+  © 2026 Jaimesequer — TV Progress. La información de series y películas proviene de TMDB.
 </footer>
-
 <script src="/recursos/fondo-script.min.js"></script>
 </body>
 </html>
